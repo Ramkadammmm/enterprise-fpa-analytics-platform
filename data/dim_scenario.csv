@@ -1,0 +1,5 @@
+ScenarioID,ScenarioName,Description
+1,Actual,Historical ledger actual financial results
+2,Budget,Approved Annual Board Budget
+3,Forecast,Current Q3 Rolling 12M Forecast
+4,Prior Year Actual,Prior year historical results for variance analysis

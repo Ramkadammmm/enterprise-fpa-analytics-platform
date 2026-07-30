@@ -1,0 +1,12 @@
+CostCenterID,CostCenterName,DepartmentID,BusinessUnitID
+101,CC-Americas Sales,10,1
+102,CC-EMEA Sales,10,2
+103,CC-APAC Sales,10,3
+201,CC-Global Demand Gen,20,1
+301,CC-Platform Engineering,30,1
+302,CC-AI & ML Labs,30,1
+401,CC-Global Support,40,1
+501,CC-Enterprise IT,50,1
+601,CC-Corporate FP&A,60,1
+701,CC-Talent Acquisition,70,1
+801,CC-Legal Governance,80,1

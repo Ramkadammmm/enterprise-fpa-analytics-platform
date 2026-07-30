@@ -1,0 +1,8 @@
+GeoID,Country,Region,CurrencyCode,ExchangeRateToUSD
+101,United States,North America,USD,1.0
+102,United Kingdom,EMEA,GBP,1.28
+103,Germany,EMEA,EUR,1.09
+104,Switzerland,EMEA,CHF,1.12
+105,Singapore,APAC,SGD,0.74
+106,Japan,APAC,JPY,0.0067
+107,Australia,APAC,AUD,0.66

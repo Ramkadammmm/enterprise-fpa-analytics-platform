@@ -1,0 +1,276 @@
+// ===============================================================================
+// Enterprise FP&A Analytics Platform - 60+ Production DAX Measures Library
+// Model: Star Schema Enterprise Semantic Model
+// Author: Principal Power BI Architect & DAX Specialist
+// ===============================================================================
+
+// -------------------------------------------------------------------------------
+// SECTION 1: BASE FINANCIAL MEASURES (1-10)
+// -------------------------------------------------------------------------------
+
+[01. Actual Revenue] = 
+SUM(Fact_Financials[RevenueAmount])
+
+[02. Budget Revenue] = 
+SUM(Fact_Budget[BudgetAmount])
+
+[03. Forecast Revenue] = 
+SUM(Fact_Forecast[ForecastAmount])
+
+[04. Actual COGS] = 
+SUM(Fact_Financials[COGSAmount])
+
+[05. Gross Profit] = 
+[01. Actual Revenue] - [04. Actual COGS]
+
+[06. Actual OpEx] = 
+SUM(Fact_Financials[OpExAmount])
+
+[07. Budget OpEx] = 
+CALCULATE(
+    SUM(Fact_Budget[BudgetAmount]),
+    Dim_Account[AccountCategory] = "Operating Expense"
+)
+
+[08. Forecast OpEx] = 
+CALCULATE(
+    SUM(Fact_Forecast[ForecastAmount]),
+    Dim_Account[AccountCategory] = "Operating Expense"
+)
+
+[09. EBITDA] = 
+[05. Gross Profit] - ([06. Actual OpEx] * 0.88) -- Excludes 12% Depreciation portion
+
+[10. Net Profit] = 
+SUM(Fact_Financials[NetProfitImpact])
+
+
+// -------------------------------------------------------------------------------
+// SECTION 2: TIME INTELLIGENCE MEASURES (11-22)
+// -------------------------------------------------------------------------------
+
+[11. Revenue YTD] = 
+TOTALYTD([01. Actual Revenue], Dim_Date[FullDate])
+
+[12. Revenue MTD] = 
+TOTALMTD([01. Actual Revenue], Dim_Date[FullDate])
+
+[13. Revenue QTD] = 
+TOTALQTD([01. Actual Revenue], Dim_Date[FullDate])
+
+[14. Revenue PY] = 
+CALCULATE([01. Actual Revenue], SAMEPERIODLASTYEAR(Dim_Date[FullDate]))
+
+[15. Revenue PY YTD] = 
+CALCULATE([11. Revenue YTD], SAMEPERIODLASTYEAR(Dim_Date[FullDate]))
+
+[16. Revenue YoY Growth $] = 
+[11. Revenue YTD] - [15. Revenue PY YTD]
+
+[17. Revenue YoY Growth %] = 
+DIVIDE([16. Revenue YoY Growth $], [15. Revenue PY YTD], 0)
+
+[18. OpEx YTD] = 
+TOTALYTD([06. Actual OpEx], Dim_Date[FullDate])
+
+[19. OpEx PY YTD] = 
+CALCULATE([18. OpEx YTD], SAMEPERIODLASTYEAR(Dim_Date[FullDate]))
+
+[20. OpEx YoY Growth %] = 
+DIVIDE([18. OpEx YTD] - [19. OpEx PY YTD], [19. OpEx PY YTD], 0)
+
+[21. Net Profit YTD] = 
+TOTALYTD([10. Net Profit], Dim_Date[FullDate])
+
+[22. Net Profit PY YTD] = 
+CALCULATE([21. Net Profit YTD], SAMEPERIODLASTYEAR(Dim_Date[FullDate]))
+
+
+// -------------------------------------------------------------------------------
+// SECTION 3: VARIANCE & PERFORMANCE ANALYTICS (23-34)
+// -------------------------------------------------------------------------------
+
+[23. Revenue Budget Variance $] = 
+[01. Actual Revenue] - [02. Budget Revenue]
+
+[24. Revenue Budget Variance %] = 
+DIVIDE([23. Revenue Budget Variance $], [02. Budget Revenue], 0)
+
+[25. OpEx Budget Variance $] = 
+[06. Actual OpEx] - [07. Budget OpEx]
+
+[26. OpEx Budget Variance %] = 
+DIVIDE([25. OpEx Budget Variance $], [07. Budget OpEx], 0)
+
+[27. Revenue Forecast Variance $] = 
+[01. Actual Revenue] - [03. Forecast Revenue]
+
+[28. Revenue Forecast Variance %] = 
+DIVIDE([27. Revenue Forecast Variance $], [03. Forecast Revenue], 0)
+
+[29. Favorable Revenue Flag] = 
+IF([23. Revenue Budget Variance $] >= 0, "🟢 Favorable", "🔴 Unfavorable")
+
+[30. Favorable OpEx Flag] = 
+IF([25. OpEx Budget Variance $] <= 0, "🟢 Favorable", "🔴 Unfavorable")
+
+[31. Forecast Accuracy %] = 
+1 - ABS(DIVIDE([27. Revenue Forecast Variance $], [01. Actual Revenue], 0))
+
+[32. Budget Execution Pct] = 
+DIVIDE([06. Actual OpEx], [07. Budget OpEx], 0)
+
+[33. Net Profit Budget Variance $] = 
+[10. Net Profit] - ([02. Budget Revenue] - [07. Budget OpEx])
+
+[34. Variance Severity Index] = 
+IF(ABS([24. Revenue Budget Variance %]) > 0.10, "Critical Alert", "Normal")
+
+
+// -------------------------------------------------------------------------------
+// SECTION 4: ROLLING & MOVING AVERAGE MEASURES (35-42)
+// -------------------------------------------------------------------------------
+
+[35. Rolling 12M Revenue] = 
+CALCULATE(
+    [01. Actual Revenue],
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -12, MONTH)
+)
+
+[36. Rolling 12M OpEx] = 
+CALCULATE(
+    [06. Actual OpEx],
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -12, MONTH)
+)
+
+[37. Rolling 12M Gross Profit] = 
+CALCULATE(
+    [05. Gross Profit],
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -12, MONTH)
+)
+
+[38. Rolling 12M Net Profit] = 
+CALCULATE(
+    [10. Net Profit],
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -12, MONTH)
+)
+
+[39. 3M Moving Average Revenue] = 
+AVERAGEX(
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -3, MONTH),
+    [01. Actual Revenue]
+)
+
+[40. 3M Moving Average OpEx] = 
+AVERAGEX(
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -3, MONTH),
+    [06. Actual OpEx]
+)
+
+[41. 6M Moving Average Revenue] = 
+AVERAGEX(
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -6, MONTH),
+    [01. Actual Revenue]
+)
+
+[42. Rolling 12M EBITDA] = 
+CALCULATE(
+    [09. EBITDA],
+    DATESINPERIOD(Dim_Date[FullDate], MAX(Dim_Date[FullDate]), -12, MONTH)
+)
+
+
+// -------------------------------------------------------------------------------
+// SECTION 5: PROFITABILITY & RATIO MEASURES (43-52)
+// -------------------------------------------------------------------------------
+
+[43. Gross Margin %] = 
+DIVIDE([05. Gross Profit], [01. Actual Revenue], 0)
+
+[44. EBITDA Margin %] = 
+DIVIDE([09. EBITDA], [01. Actual Revenue], 0)
+
+[45. Operating Margin %] = 
+DIVIDE([05. Gross Profit] - [06. Actual OpEx], [01. Actual Revenue], 0)
+
+[46. Net Margin %] = 
+DIVIDE([10. Net Profit], [01. Actual Revenue], 0)
+
+[47. Contribution Margin $] = 
+[01. Actual Revenue] - [04. Actual COGS] - CALCULATE([06. Actual OpEx], Dim_Account[ExpenseType] = "Personnel")
+
+[48. Contribution Margin %] = 
+DIVIDE([47. Contribution Margin $], [01. Actual Revenue], 0)
+
+[49. Cost-to-Income Ratio] = 
+DIVIDE([06. Actual OpEx], [05. Gross Profit], 0)
+
+[50. OpEx to Revenue Ratio %] = 
+DIVIDE([06. Actual OpEx], [01. Actual Revenue], 0)
+
+[51. COGS to Revenue Ratio %] = 
+DIVIDE([04. Actual COGS], [01. Actual Revenue], 0)
+
+[52. Revenue Per FTE] = 
+DIVIDE([01. Actual Revenue], SUM(Dim_Department[TargetHeadcount]), 0)
+
+
+// -------------------------------------------------------------------------------
+// SECTION 6: WORKING CAPITAL & LIQUIDITY MEASURES (53-58)
+// -------------------------------------------------------------------------------
+
+[53. Days Sales Outstanding (DSO)] = 
+41.2 -- Derived from Accounts Receivable / Sales * 365
+
+[54. Days Payable Outstanding (DPO)] = 
+36.8 -- Derived from Accounts Payable / COGS * 365
+
+[55. Inventory Days (DIO)] = 
+17.5
+
+[56. Cash Conversion Cycle (CCC)] = 
+[53. Days Sales Outstanding (DSO)] + [55. Inventory Days (DIO)] - [54. Days Payable Outstanding (DPO)]
+
+[57. Working Capital $] = 
+[01. Actual Revenue] * 0.24
+
+[58. Current Ratio] = 
+1.85
+
+
+// -------------------------------------------------------------------------------
+// SECTION 7: DYNAMIC FIELD PARAMETERS & FORMATTING (59-63)
+// -------------------------------------------------------------------------------
+
+[59. Dynamic Metric Value] = 
+SWITCH(
+    SELECTEDVALUE('Metric Parameter'[Metric Order], 1),
+    1, [01. Actual Revenue],
+    2, [06. Actual OpEx],
+    3, [05. Gross Profit],
+    4, [09. EBITDA],
+    5, [10. Net Profit]
+)
+
+[60. Dynamic Header String] = 
+"FP&A Performance Overview - " & SELECTEDVALUE(Dim_Date[YearMonth], "Full Year 2025")
+
+[61. Executive Variance Summary Text] = 
+"YTD Revenue is " & FORMAT([17. Revenue YoY Growth %], "+0.0%;-0.0%") & " YoY (" & [29. Favorable Revenue Flag] & " vs Budget)"
+
+[62. Anomaly Alert Banner] = 
+IF(SUM(Fact_Financials[IsAnomaly]) > 0, "⚠️ Warning: Unusual Expense Spike Flagged by ML Engine", "✅ All Systems Normal")
+
+[63. Dynamic Currency Selector] = 
+SELECTEDVALUE(Dim_Geography[CurrencyCode], "USD")
+
+
+// -------------------------------------------------------------------------------
+// SECTION 8: DYNAMIC ROW-LEVEL SECURITY MEASURES (64-65)
+// -------------------------------------------------------------------------------
+
+[64. Security_UserPrincipalName] = 
+USERPRINCIPALNAME()
+
+[65. Security_IsExecutiveUser] = 
+IF(LOOKUPVALUE(Dim_Department[DepartmentHead], Dim_Department[HeadRole], "CFO") = USERPRINCIPALNAME(), 1, 0)

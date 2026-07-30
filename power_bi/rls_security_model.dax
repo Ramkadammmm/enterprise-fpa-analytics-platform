@@ -1,0 +1,26 @@
+// ===============================================================================
+// Enterprise FP&A Analytics Platform - Dynamic Row-Level Security (RLS) Rules
+// Model: Role-Based & Security Principal Name (UPN) Filtering
+// Author: Principal Enterprise Security Architect
+// ===============================================================================
+
+// ROLE 1: Department Manager (Access restricted to assigned Department)
+// Table: Dim_Department
+[DepartmentHead] = USERPRINCIPALNAME() 
+OR [DepartmentName] = LOOKUPVALUE(
+    Dim_Department[DepartmentName], 
+    Dim_Department[DepartmentHead], 
+    USERPRINCIPALNAME()
+)
+
+// ROLE 2: Business Unit Vice President (Access restricted to assigned BU Division)
+// Table: Dim_BusinessUnit
+[PrimaryRegion] = LOOKUPVALUE(
+    Dim_BusinessUnit[PrimaryRegion],
+    Dim_BusinessUnit[BusinessUnitName],
+    USERPRINCIPALNAME()
+)
+
+// ROLE 3: Executive C-Suite (CFO / CEO / Board) - Unrestricted Access
+// Table: Dim_Department
+1 = 1

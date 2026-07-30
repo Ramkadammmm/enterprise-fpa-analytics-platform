@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise FP&A Analytics Platform | Fortune 500 Executive Suite</title>
+
+  <!-- Google Fonts & Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand-header">
+      <div class="brand-logo">FP</div>
+      <div>
+        <div class="brand-title">AURA FINANCE</div>
+        <div class="brand-subtitle">Enterprise FP&A Suite</div>
+      </div>
+    </div>
+
+    <!-- RLS Simulator Switcher -->
+    <div class="rls-simulator-box">
+      <div class="rls-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5:0 0 1 10 0v4"></path></svg>
+        Dynamic RLS Simulator
+      </div>
+      <select id="rls-role-select" class="rls-select">
+        <option value="cfo">CFO / Unrestricted Executive</option>
+        <option value="vp_americas">VP Americas Enterprise</option>
+        <option value="dept_rd">Head of R&D Department</option>
+        <option value="emea_mgr">EMEA Regional Manager</option>
+      </select>
+    </div>
+
+    <!-- Navigation Items -->
+    <nav class="nav-menu">
+      <div class="nav-item active" data-tab="executive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+        Executive Summary
+      </div>
+      <div class="nav-item" data-tab="pnl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        Financial Statements (P&L)
+      </div>
+      <div class="nav-item" data-tab="budget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+        Budget vs Actual
+      </div>
+      <div class="nav-item" data-tab="forecast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        Forecast & Rolling 12M
+      </div>
+      <div class="nav-item" data-tab="department">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Department Spend
+      </div>
+      <div class="nav-item" data-tab="opex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        OpEx Anomaly Detection
+      </div>
+      <div class="nav-item" data-tab="working-capital">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        Working Capital & Cash
+      </div>
+      <div class="nav-item" data-tab="business-unit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        Business Unit Performance
+      </div>
+      <div class="nav-item" data-tab="variance-tree">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        Variance Root Cause Tree
+      </div>
+      <div class="nav-item" data-tab="rls-matrix">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        RLS Security Governance
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace Area -->
+  <main class="main-workspace">
+    
+    <!-- Top Action Bar -->
+    <header class="top-bar">
+      <div class="page-title">
+        <span id="page-title-text">Executive Summary</span>
+        <span class="period-badge">FY 2025 Closed</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-export" onclick="alert('Exporting Enterprise FP&A Financial Pack (PDF / Excel / PBIX)...')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Export Board Deck
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Area -->
+    <div class="dashboard-content">
+
+      <!-- TAB 1: EXECUTIVE DASHBOARD -->
+      <section id="tab-executive" class="tab-pane active">
+        <!-- 4 Executive Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Gross Revenue</span>
+              <div class="metric-icon">💵</div>
+            </div>
+            <div id="card-revenue" class="metric-value">$46.98M</div>
+            <div class="metric-footer">
+              <span class="trend-up">+15.8% YoY</span> vs Prior Year
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Total OpEx</span>
+              <div class="metric-icon">📉</div>
+            </div>
+            <div id="card-opex" class="metric-value">$33.78M</div>
+            <div class="metric-footer">
+              <span class="trend-up">🟢 -4.0%</span> under Budget
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">EBITDA Margin</span>
+              <div class="metric-icon">📊</div>
+            </div>
+            <div id="card-margin" class="metric-value">21.14%</div>
+            <div class="metric-footer">
+              <span class="trend-up">+16 bps</span> vs Guidance
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">EBITDA ($)</span>
+              <div class="metric-icon">🚀</div>
+            </div>
+            <div id="card-ebitda" class="metric-value">$9.93M</div>
+            <div class="metric-footer">
+              <span class="trend-up">+16.7% YoY</span> expansion
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Charts -->
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Revenue Trajectory vs Board Target Budget ($M)</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-executive"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Operating Expense Breakdown</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-opex"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FINANCIAL STATEMENTS (P&L) -->
+      <section id="tab-pnl" class="tab-pane">
+        <div class="table-card">
+          <h3 class="chart-title" style="margin-bottom: 16px;">Enterprise Consolidated Income Statement (P&L) - USD</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>P&L Line Item</th>
+                <th>FY 2024 Actual</th>
+                <th>FY 2025 Actual</th>
+                <th>FY 2025 Budget</th>
+                <th>YoY Growth %</th>
+                <th>Budget Var %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="font-weight: 700; background: rgba(59, 130, 246, 0.08);">
+                <td>Gross Revenue</td>
+                <td>$40,570,000</td>
+                <td>$46,980,000</td>
+                <td>$44,740,000</td>
+                <td><span class="badge badge-success">+15.8%</span></td>
+                <td><span class="badge badge-success">+5.0%</span></td>
+              </tr>
+              <tr>
+                <td style="padding-left: 28px;">Cost of Goods Sold (COGS)</td>
+                <td>$2,890,000</td>
+                <td>$3,265,000</td>
+                <td>$3,400,000</td>
+                <td>+12.9%</td>
+                <td>-4.0%</td>
+              </tr>
+              <tr style="font-weight: 700; background: rgba(16, 185, 129, 0.08);">
+                <td>Gross Profit</td>
+                <td>$37,680,000</td>
+                <td>$43,715,000</td>
+                <td>$41,340,000</td>
+                <td><span class="badge badge-success">+16.0%</span></td>
+                <td><span class="badge badge-success">+5.7%</span></td>
+              </tr>
+              <tr>
+                <td style="padding-left: 28px;">Sales & Marketing OpEx</td>
+                <td>$13,200,000</td>
+                <td>$15,270,000</td>
+                <td>$15,400,000</td>
+                <td>+15.68%</td>
+                <td>-0.8%</td>
+              </tr>
+              <tr>
+                <td style="padding-left: 28px;">Research & Development OpEx</td>
+                <td>$10,100,000</td>
+                <td>$11,450,000</td>
+                <td>$11,800,000</td>
+                <td>+13.36%</td>
+                <td>-2.96%</td>
+              </tr>
+              <tr>
+                <td style="padding-left: 28px;">General & Administrative OpEx</td>
+                <td>$5,870,000</td>
+                <td>$7,065,000</td>
+                <td>$7,990,000</td>
+                <td>+20.35%</td>
+                <td>-11.57%</td>
+              </tr>
+              <tr style="font-weight: 700; background: rgba(168, 85, 247, 0.1);">
+                <td>EBITDA</td>
+                <td>$8,510,000</td>
+                <td>$9,930,000</td>
+                <td>$9,340,000</td>
+                <td><span class="badge badge-success">+16.7%</span></td>
+                <td><span class="badge badge-success">+6.3%</span></td>
+              </tr>
+              <tr style="font-weight: 800; background: rgba(245, 158, 11, 0.12);">
+                <td>Consolidated Net Profit</td>
+                <td>$3,580,000</td>
+                <td>$4,210,000</td>
+                <td>$3,850,000</td>
+                <td><span class="badge badge-success">+17.6%</span></td>
+                <td><span class="badge badge-success">+9.35%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: BUDGET VS ACTUAL -->
+      <section id="tab-budget" class="tab-pane">
+        <div class="charts-grid-equal">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">OpEx Waterfall Variance Bridge ($M)</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-waterfall"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Department Spend vs Target Allocations</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-department"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FORECAST & ROLLING 12M -->
+      <section id="tab-forecast" class="tab-pane">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">AI Prophet Rolling 12-Month Out-of-Sample Revenue Forecast ($M)</h3>
+          </div>
+          <div class="chart-container" style="min-height: 380px;">
+            <canvas id="chart-forecast"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DEPARTMENT SPEND -->
+      <section id="tab-department" class="tab-pane">
+        <div class="table-card">
+          <h3 class="chart-title" style="margin-bottom: 16px;">Department Cost Center Efficiency & Headcount Analysis</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Department Name</th>
+                <th>Actual Spend</th>
+                <th>Budget Target</th>
+                <th>Variance %</th>
+                <th>Headcount (FTE)</th>
+                <th>Cost Per FTE ($)</th>
+              </tr>
+            </thead>
+            <tbody id="table-department-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: OPEX ANOMALY DETECTION -->
+      <section id="tab-opex" class="tab-pane">
+        <div class="table-card">
+          <h3 class="chart-title" style="margin-bottom: 16px;">Machine Learning Isolation Forest - General Ledger Anomaly Alerts</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Tx ID</th>
+                <th>Department</th>
+                <th>General Ledger Account</th>
+                <th>Expense Amount ($)</th>
+                <th>Z-Score</th>
+                <th>Audit Status</th>
+              </tr>
+            </thead>
+            <tbody id="table-anomalies-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 7: WORKING CAPITAL -->
+      <section id="tab-working-capital" class="tab-pane">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Cash Conversion Cycle (CCC) & Liquidity Efficiency (Days)</h3>
+          </div>
+          <div class="chart-container" style="min-height: 360px;">
+            <canvas id="chart-working-capital"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: BUSINESS UNIT PERFORMANCE -->
+      <section id="tab-business-unit" class="tab-pane">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Business Unit Profitability & Regional Operating Margin (%)</h3>
+          </div>
+          <div class="chart-container" style="min-height: 360px;">
+            <canvas id="chart-bu"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 9: VARIANCE ROOT CAUSE TREE -->
+      <section id="tab-variance-tree" class="tab-pane">
+        <div class="table-card" style="padding: 32px;">
+          <h3 class="chart-title" style="margin-bottom: 20px;">Favorable Revenue & OpEx Variance Root Cause Decomposition</h3>
+          <div style="font-family: monospace; font-size: 14px; line-height: 2; color: #38bdf8;">
+            Consolidated Net Variance: <span style="color: #10b981;">+$2,240,000 (Favorable)</span><br>
+            ├── Revenue Variance: <span style="color: #10b981;">+$2,240,000 (Favorable)</span><br>
+            │   ├── Americas SaaS Expansion: +$1,450,000 (Volume Driven)<br>
+            │   └── EMEA Upsell Deals: +$790,000 (Price Realization)<br>
+            └── Operating Expense Variance: <span style="color: #10b981;">-$1,405,000 (Favorable Savings)</span><br>
+                ├── R&D Delayed Hiring: -$350,000<br>
+                ├── IT Infrastructure Optimization: -$150,000<br>
+                └── Marketing Campaign Spike: <span style="color: #ef4444;">+$220,000 (Over Budget)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 10: RLS GOVERNANCE -->
+      <section id="tab-rls-matrix" class="tab-pane">
+        <div class="table-card">
+          <h3 class="chart-title" style="margin-bottom: 16px;">Enterprise Row-Level Security (RLS) Governance Matrix</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Security Role</th>
+                <th>Target Audience</th>
+                <th>DAX Filter Expression</th>
+                <th>Data Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CFO / Executive</strong></td>
+                <td>C-Suite & Board</td>
+                <td><code>1 = 1</code></td>
+                <td>Unrestricted Global Access</td>
+              </tr>
+              <tr>
+                <td><strong>VP Americas</strong></td>
+                <td>Regional VP</td>
+                <td><code>Dim_BusinessUnit[PrimaryRegion] = "North America"</code></td>
+                <td>Americas Transactions Only</td>
+              </tr>
+              <tr>
+                <td><strong>Head of R&D</strong></td>
+                <td>Department Head</td>
+                <td><code>Dim_Department[DepartmentName] = "Research & Development"</code></td>
+                <td>R&D Cost Centers Only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+AccountID,AccountName,AccountCategory,SubCategory,ExpenseType,IsExpense,NormalBalance,DisplayOrder
+1001,Enterprise License Revenue,Revenue,Product Revenue,Operating Revenue,0,Credit,1
+1002,SaaS Subscription Revenue,Revenue,Product Revenue,Operating Revenue,0,Credit,2
+1003,Professional Services Revenue,Revenue,Services Revenue,Operating Revenue,0,Credit,3
+1004,Maintenance & Support Revenue,Revenue,Services Revenue,Operating Revenue,0,Credit,4
+2001,Cloud Hosting & Infrastructure,COGS,Cost of Revenue,Direct Expense,1,Debit,5
+2002,Customer Success & Delivery,COGS,Cost of Revenue,Direct Expense,1,Debit,6
+2003,Third-Party Software Licensing,COGS,Cost of Revenue,Direct Expense,1,Debit,7
+3001,Sales Salaries & Commissions,Operating Expense,Sales & Marketing,Personnel,1,Debit,8
+3002,Digital Advertising & Campaigns,Operating Expense,Sales & Marketing,Marketing & Growth,1,Debit,9
+3003,Events & Conferences,Operating Expense,Sales & Marketing,Marketing & Growth,1,Debit,10
+4001,Engineering & Product Salaries,Operating Expense,Research & Development,Personnel,1,Debit,11
+4002,Cloud R&D Sandbox Infrastructure,Operating Expense,Research & Development,Technology,1,Debit,12
+4003,IP & Patent Legal Expense,Operating Expense,Research & Development,Professional Fees,1,Debit,13
+5001,Executive & G&A Salaries,Operating Expense,General & Admin,Personnel,1,Debit,14
+5002,Office Facilities & Leases,Operating Expense,General & Admin,Facilities,1,Debit,15
+5003,IT Infrastructure & Security,Operating Expense,General & Admin,Technology,1,Debit,16
+5004,"Legal, Audit & Consulting",Operating Expense,General & Admin,Professional Fees,1,Debit,17
+5005,Travel & Entertainment,Operating Expense,General & Admin,Travel,1,Debit,18
+6001,Depreciation - Hardware & Equipment,Depreciation & Amort,Non-Operating Expense,Depreciation,1,Debit,19
+6002,Amortization - Intangible Assets,Depreciation & Amort,Non-Operating Expense,Amortization,1,Debit,20

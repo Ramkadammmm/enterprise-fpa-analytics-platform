@@ -1,0 +1,9 @@
+DepartmentID,DepartmentName,DepartmentHead,HeadRole,TargetHeadcount
+10,Sales & Commercial,Sarah Jenkins,VP Commercial,180
+20,Marketing & Brand,Michael Chang,VP Marketing,65
+30,Research & Development,Dr. Aris Thorne,CTO & SVP R&D,320
+40,Customer Success,Elena Rostova,VP Customer Operations,140
+50,Information Technology,David Miller,CIO,85
+60,Finance & FP&A,Marcus Vance,CFO,45
+70,Human Resources,Rachel Adams,CHRO,35
+80,Legal & Compliance,Jonathan Sterling,General Counsel,25
