@@ -10,24 +10,6 @@ A complete, production-grade **Financial Planning & Analysis (FP&A) Analytics Pl
 
 ---
 
-## 📸 Executive Visual Interface Suite
-
-The platform features an interactive HTML5/JS dark-glassmorphic executive workspace with 10 interactive views:
-
-### 1. Executive Summary & Revenue Trajectory
-![Executive Dashboard](assets/screenshots/executive_dashboard.jpg)
-
-### 2. Consolidated Income Statement (P&L) & Variance Bridge
-![P&L Statement](assets/screenshots/pnl_statement.jpg)
-
-### 3. AI/ML Rolling 12-Month Revenue Forecast
-![Forecast Analytics](assets/screenshots/forecast_analytics.jpg)
-
-### 4. Working Capital & Cash Conversion Cycle (CCC)
-![Working Capital](assets/screenshots/working_capital.jpg)
-
----
-
 ## 🏛️ System Architecture
 
 ```
@@ -72,8 +54,7 @@ enterprise-fpa-analytics-platform/
 │   ├── css/styles.css                     # Fortune 500 Glassmorphic Styling
 │   ├── js/app.js                          # Dashboard Navigation & RLS Controller
 │   ├── js/data.js                         # Central Financial Data Store
-│   ├── js/charts.js                       # Chart.js Interactive Visualizations
-│   └── screenshots/                       # Dashboard Capture Screenshots
+│   └── js/charts.js                       # Chart.js Interactive Visualizations
 ├── sql/
 │   ├── 01_ddl_warehouse_schema.sql        # Database DDL, Star Schema Tables, Constraints
 │   ├── 02_dml_seed_financial_data.sql     # Dimension Seeding Scripts
